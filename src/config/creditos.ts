@@ -2,5 +2,5 @@
 export const licencaFotos = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const creditos: { foto: string; titulo: string; autor: string; link: string }[] = [
-  { foto: 'racoes', titulo: 'stray dogs that came for a visit', autor: 'Kate Fries', link: 'https://www.flickr.com/photos/saiberiac/15821343127' },
+  { foto: 'racoes', titulo: 'hungry puggie', autor: '2 TOP', link: 'https://www.flickr.com/photos/2top/18756284364' },
 ]
