@@ -28,7 +28,7 @@ Abra http://localhost:5173. Outros comandos: `npm test` (testes do agendamento),
 
 **Avaliações:** copie para a lista `avaliacoes` somente avaliações reais do Google.
 
-**Fotos:** coloque o `.jpg` em `fotos-originais/` e use o nome do arquivo, sem extensão, na configuração. Para trocar uma foto existente, substitua o arquivo mantendo o nome. O site cria as versões leves sozinho. Para trocar a foto do banner, substitua `hero.jpg`. Remova de `creditos.ts` a linha de cada foto trocada e, quando a galeria for toda real, mude `fotosIlustrativas` para `false`. Peça autorização ao tutor antes de publicar a foto de um pet.
+**Fotos:** coloque o `.jpg` em `fotos-originais/` e use o nome do arquivo, sem extensão, na configuração. Para trocar uma foto existente, substitua o arquivo mantendo o nome. O site cria as versões leves sozinho. Para trocar a foto do banner, substitua `cachorro-fachada.png` por outro PNG com fundo transparente. Remova de `creditos.ts` a linha de cada foto trocada e, quando a galeria for toda real, mude `fotosIlustrativas` para `false`. Peça autorização ao tutor antes de publicar a foto de um pet.
 
 ## Publicar na internet
 

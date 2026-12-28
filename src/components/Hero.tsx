@@ -2,6 +2,23 @@ import { empresa } from '../config/empresa.ts'
 import { Foto } from './Foto.tsx'
 import { BotaoWhatsApp, classeBotao } from './WhatsApp.tsx'
 
+/** Pegadas brancas, como as do letreiro. */
+function Pegadas({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 120 120" fill="currentColor" className={className} aria-hidden="true">
+      {['translate(66 0) rotate(8 20 20)', 'translate(14 34) rotate(-6 20 20)', 'translate(70 62) rotate(12 20 20)'].map((t) => (
+        <g key={t} transform={t}>
+          <ellipse cx="6" cy="18" rx="4.500" ry="6" />
+          <ellipse cx="15" cy="9" rx="4.700" ry="7" />
+          <ellipse cx="27" cy="9" rx="4.700" ry="7" />
+          <ellipse cx="36" cy="18" rx="4.500" ry="6" />
+          <path d="M21 18c6 0 13 9 13 15 0 7-7 6-13 6s-13 1-13-6c0-6 7-15 13-15z" />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
 export function Hero() {
   return (
     <section className="overflow-hidden bg-marca text-white">
@@ -19,13 +36,15 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className="relative h-[88vw] max-h-[32rem] lg:h-auto lg:max-h-none">
+        <div className="relative isolate flex items-end justify-center px-5 lg:pt-10">
+          <div aria-hidden="true" className="absolute bottom-0 left-1/2 -z-10 aspect-[1/0.82] w-[min(92%,27rem)] lg:w-[min(92%,40rem)] -translate-x-1/2 rounded-t-full bg-amarelo" />
+          <Pegadas className="absolute top-[4%] right-[7%] -z-10 hidden w-28 text-white sm:block" />
           <Foto
-            nome="hero"
-            alt="Cachorro papillon de pelo branco e caramelo, bem escovado, olhando para a câmera"
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            nome="cachorro-fachada"
+            alt="Lulu da Pomerânia sorridente, o cachorro da fachada do Pet Shop Amor Canino"
+            sizes="(min-width: 1024px) 460px, 320px"
             prioridade
-            className="absolute inset-0 size-full rounded-tl-[6rem] object-[50%_30%] lg:rounded-tl-none lg:rounded-bl-[11rem]"
+            className="aspect-[4/5] h-[24rem] w-auto object-contain object-bottom sm:h-[28rem] lg:h-[min(36rem,calc(100svh-9rem))]"
           />
         </div>
       </div>
