@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/gabarito';
+@import '@fontsource-variable/figtree';
+
+/* CORES E FONTES DO SITE */
+@theme {
+  --color-petroleo: #0d3b3e;
+  --color-petroleo-medio: #17595c;
+  --color-areia: #f4ecdf;
+  --color-areia-escura: #e3d6bf;
+  --color-laranja: #f5922f;
+  --color-laranja-escuro: #a84f04;
+  --color-tinta: #1b2f30;
+  --font-titulo: 'Gabarito Variable', system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.75rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-[17px] leading-relaxed text-tinta antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo font-semibold text-balance;
+  }
+  h2 {
+    @apply text-[clamp(2rem,4vw,3rem)] leading-[1.08];
+  }
+  h3 {
+    @apply text-2xl leading-tight;
+  }
+  p {
+    @apply text-pretty;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-laranja;
+  }
+}
+
+@utility conteudo {
+  @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+}
+@utility faixa {
+  @apply py-16 sm:py-20 lg:py-28;
+}
+@utility campo {
+  @apply mt-1.5 block h-12 w-full min-w-0 appearance-none rounded-xl border border-[#8a9a98] bg-white px-4 text-base text-tinta placeholder:text-[#667775] aria-invalid:border-2 aria-invalid:border-[#b3261e];
+}
+
+/* Entrada suave das seções ao rolar. Sem suporte no navegador, o conteúdo só aparece. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes surgir {
+    from {
+      opacity: 0.25;
+      translate: 0 28px;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .surgir {
+      animation: surgir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}
+
+/* Seta do campo de seleção */
+.seta {
+  background: #fff url('./seta.svg') no-repeat right 1rem center / 1.1rem;
+  padding-right: 2.75rem;
+}
