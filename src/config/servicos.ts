@@ -103,7 +103,7 @@ export const servicos: Servico[] = [
     slug: 'racoes',
     nome: 'Rações',
     foto: 'racoes',
-    fotoAlt: 'Filhote de pug espiando um petisco em cima da mesa',
+    fotoAlt: 'Grãos de ração coloridos vistos de perto, alguns em formato de ossinho',
     resumo: 'Ração para o seu pet perto de casa. Consulte marcas e tamanhos disponíveis.',
     tituloSeo: 'Rações para pets em Paço do Lumiar',
     descricaoSeo:
