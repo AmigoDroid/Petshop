@@ -57,8 +57,8 @@ export const servicos: Servico[] = [
   {
     slug: 'tosa',
     nome: 'Tosa',
-    foto: 'tosa',
-    fotoAlt: 'Cachorro de pelo cinza e branco recém-tosado em um piso de madeira',
+    foto: 'pet-dupla-lulus',
+    fotoAlt: 'Dois lulus da Pomerânia escovados, com laços coloridos no pescoço',
     resumo: 'Pelo aparado no comprimento combinado com você, do jeito que o seu cão precisa.',
     tituloSeo: 'Tosa de cachorro em Paço do Lumiar',
     descricaoSeo:
@@ -78,8 +78,8 @@ export const servicos: Servico[] = [
   {
     slug: 'hidratacao',
     nome: 'Hidratação',
-    foto: 'hidratacao',
-    fotoAlt: 'Cachorro de pelo longo e brilhante olhando para o lado',
+    foto: 'pet-lacinhos-vermelhos',
+    fotoAlt: 'Cachorro de pelo longo e liso, com lacinhos vermelhos, ao lado do banner do pet shop',
     resumo: 'Um cuidado extra para deixar o pelo mais macio e fácil de pentear.',
     tituloSeo: 'Hidratação de pelos para cachorro em Paço do Lumiar',
     descricaoSeo:

@@ -13,24 +13,24 @@ export function Galeria() {
   return (
     <section id="galeria" className="faixa">
       <div className="conteudo">
-        <h2>Galeria de fofura</h2>
+        <h2>Quem já passou por aqui</h2>
         <p className="mt-4 max-w-2xl text-lg">
           Toque em uma foto para ampliar.
-          {fotosIlustrativas && ' Imagens ilustrativas: não são fotos de clientes nem do nosso espaço.'}
+          {fotosIlustrativas && ' Algumas imagens são ilustrativas.'}
         </p>
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {galeria.map((f, i) => (
-            <li key={f.foto} className={i % 8 === 0 || i % 8 === 5 ? 'lg:col-span-2' : ''}>
+            <li key={f.foto} className={i === 0 && galeria.length % 2 ? 'max-lg:col-span-2' : ''}>
               <button
                 type="button"
-                className="group block h-52 w-full overflow-hidden rounded-2xl sm:h-72"
+                className={`group block w-full overflow-hidden rounded-2xl ${i === 0 && galeria.length % 2 ? 'h-96 sm:h-[34rem]' : 'h-56 sm:h-96'} lg:h-[29rem]`}
                 aria-label={`Ampliar foto: ${f.legenda}`}
                 onClick={() => {
                   setAtual(i)
                   janela.current?.showModal()
                 }}
               >
-                <Foto nome={f.foto} alt={f.alt} sizes="(min-width: 1024px) 590px, 50vw" className="size-full transition-transform duration-500 group-hover:scale-[1.04]" />
+                <Foto nome={f.foto} alt={f.alt} sizes="(min-width: 1024px) 590px, 50vw" className="size-full object-[50%_15%] transition-transform duration-500 group-hover:scale-[1.04]" />
               </button>
             </li>
           ))}
@@ -47,7 +47,7 @@ export function Galeria() {
             if (e.key === 'ArrowLeft') mover(-1)
           }}
         >
-          <Foto nome={foto.foto} alt={foto.alt} sizes="56rem" className="max-h-[70vh] min-h-60 w-full" />
+          <Foto nome={foto.foto} alt={foto.alt} sizes="56rem" className="max-h-[70vh] min-h-60 w-full object-[50%_15%]" />
           <div className="flex items-center justify-between gap-4 p-4 sm:px-6">
             <p aria-live="polite" className="font-titulo text-lg sm:text-xl">{foto.legenda}</p>
             <div className="flex gap-2">

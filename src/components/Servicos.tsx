@@ -8,7 +8,7 @@ export function Servicos() {
     <section id="servicos" className="faixa">
       <div className="conteudo">
         <h2 className="max-w-2xl">Tudo para o seu pet ficar limpo, bonito e bem alimentado</h2>
-        <p className="mt-4 max-w-2xl text-lg">Escolha um serviço e peça informações. Valores e disponibilidade são informados pelo WhatsApp.</p>
+        <p className="mt-4 max-w-2xl text-lg">Escolha um serviço e peça informações. Valores e disponibilidade são informados pelo WhatsApp. Algumas fotos são ilustrativas.</p>
         <div className="mt-12 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
           {servicos.map((s, i) => (
             <article

@@ -2,23 +2,6 @@ import { empresa } from '../config/empresa.ts'
 import { Foto } from './Foto.tsx'
 import { BotaoWhatsApp, classeBotao } from './WhatsApp.tsx'
 
-/** Pegadas brancas, como as do letreiro. */
-function Pegadas({ className }: { className: string }) {
-  return (
-    <svg viewBox="0 0 120 120" fill="currentColor" className={className} aria-hidden="true">
-      {['translate(66 0) rotate(8 20 20)', 'translate(14 34) rotate(-6 20 20)', 'translate(70 62) rotate(12 20 20)'].map((t) => (
-        <g key={t} transform={t}>
-          <ellipse cx="6" cy="18" rx="4.500" ry="6" />
-          <ellipse cx="15" cy="9" rx="4.700" ry="7" />
-          <ellipse cx="27" cy="9" rx="4.700" ry="7" />
-          <ellipse cx="36" cy="18" rx="4.500" ry="6" />
-          <path d="M21 18c6 0 13 9 13 15 0 7-7 6-13 6s-13 1-13-6c0-6 7-15 13-15z" />
-        </g>
-      ))}
-    </svg>
-  )
-}
-
 export function Hero() {
   return (
     <section className="overflow-hidden bg-marca text-white">
@@ -36,15 +19,13 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className="relative isolate flex items-end justify-center px-5 lg:pt-10">
-          <div aria-hidden="true" className="absolute bottom-0 left-1/2 -z-10 aspect-square w-[min(76%,24rem)] lg:w-[min(80%,34rem)] -translate-x-1/2 rounded-t-full bg-amarelo" />
-          <Pegadas className="absolute top-[4%] right-[7%] -z-10 hidden w-28 text-white sm:block" />
+        <div className="relative h-[105vw] max-h-[36rem] lg:h-auto lg:max-h-none">
           <Foto
-            nome="cachorro-banner"
-            alt="Lulu da Pomerânia de pelo dourado, deitado e sorrindo"
-            sizes="(min-width: 1024px) 660px, (min-width: 640px) 560px, 100vw"
+            nome="pet-gravata-amarela"
+            alt="Cachorro branco de pelo tosado, com gravata amarela, sorrindo em frente ao banner do Pet Shop Amor Canino"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             prioridade
-            className="mt-6 mb-6 aspect-[878/579] w-full max-w-[35rem] sm:mt-16 lg:mb-14 lg:max-w-[42rem]"
+            className="absolute inset-0 size-full rounded-tl-[6rem] object-[50%_12%] lg:rounded-tl-none lg:rounded-bl-[11rem]"
           />
         </div>
       </div>
