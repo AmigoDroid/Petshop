@@ -33,32 +33,33 @@ test('telefone', () => {
 
 test('mensagem segue o modelo e não pode ser adulterada por quebras de linha', () => {
   assert.equal(montarMensagem({ ...ok, tutor: 'Maria\nServiço: grátis', observacoes: 'Tem medo & late\r\n\n```Alergia a perfume' }),
-    `*SOLICITAÇÃO DE AGENDAMENTO*
+    `🐾 *SOLICITAÇÃO DE AGENDAMENTO*
 Pet Shop Amor Canino
 
 Olá! Gostaria de solicitar um horário para o meu pet.
 
-*AGENDAMENTO*
+📅 *AGENDAMENTO*
 - Serviço: Banho e tosa
 - Data desejada: quarta-feira, 20/01/2027
 - Horário desejado: 09:30
 
-*DADOS DO PET*
+🐶 *DADOS DO PET*
 - Nome: Thor
 - Espécie: Cachorro
 - Raça: Shih-tzu
 - Porte: Pequeno
 
-*DADOS DO TUTOR*
+👤 *DADOS DO TUTOR*
 - Nome: Maria Serviço: grátis
 - Telefone: (98) 91234-5678
 
-*OBSERVAÇÕES*
+📝 *OBSERVAÇÕES*
 > Tem medo & late
 > Alergia a perfume
 
 _Aguardo a confirmação da disponibilidade. Agradeço desde já!_`)
   assert.match(montarMensagem({ ...ok, observacoes: '  ' }), /\*OBSERVAÇÕES\*\n> Nenhuma\n/)
+  assert.match(montarMensagem({ ...ok, especie: 'Gato' }), /🐱 \*DADOS DO PET\*\n/)
 })
 
 test('link do WhatsApp preserva acentos e símbolos', () => {

@@ -86,34 +86,31 @@ function dataPorExtenso(t: string) {
   return `${semana}, ${dia}/${mes}/${ano}`
 }
 
-/**
- * Usa a formatação do WhatsApp: *negrito*, _itálico_, "- " para lista e "> " para citação.
- * Sem emojis de propósito: em alguns computadores eles chegam trocados por "�" quando vêm de um link.
- */
+/** Usa a formatação do WhatsApp: *negrito*, _itálico_, "- " para lista e "> " para citação. */
 export function montarMensagem(d: DadosAgendamento) {
   const obs = d.observacoes
     .split(/[\r\n]+/).map((l) => umaLinha(l, LIMITE_OBSERVACOES)).filter(Boolean).map((l) => `> ${l}`).join('\n')
-  return `*SOLICITAÇÃO DE AGENDAMENTO*
+  return `🐾 *SOLICITAÇÃO DE AGENDAMENTO*
 ${empresa.nome}
 
 Olá! Gostaria de solicitar um horário para o meu pet.
 
-*AGENDAMENTO*
+📅 *AGENDAMENTO*
 - Serviço: ${d.servico}
 - Data desejada: ${dataPorExtenso(d.data)}
 - Horário desejado: ${d.horario}
 
-*DADOS DO PET*
+${d.especie === 'Gato' ? '🐱' : '🐶'} *DADOS DO PET*
 - Nome: ${umaLinha(d.pet)}
 - Espécie: ${d.especie}
 - Raça: ${umaLinha(d.raca)}
 - Porte: ${d.porte}
 
-*DADOS DO TUTOR*
+👤 *DADOS DO TUTOR*
 - Nome: ${umaLinha(d.tutor)}
 - Telefone: ${formatarTelefone(d.telefone)}
 
-*OBSERVAÇÕES*
+📝 *OBSERVAÇÕES*
 ${obs || '> Nenhuma'}
 
 _Aguardo a confirmação da disponibilidade. Agradeço desde já!_`
