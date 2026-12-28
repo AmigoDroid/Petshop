@@ -24,7 +24,7 @@ export function PaginaServico({ servico: s }: { servico: Servico }) {
               <BotaoWhatsApp mensagem={s.mensagem} estilo={s.agendar ? 'contornoClaro' : 'principal'}>Pedir informações</BotaoWhatsApp>
             </div>
           </div>
-          <Foto nome={s.foto} alt={s.fotoAlt} prioridade sizes="(min-width: 1024px) 590px, 100vw" className="aspect-[4/3] w-full rounded-3xl rounded-tr-[6rem]" />
+          <Foto nome={s.foto} alt={s.fotoAlt} prioridade sizes="(min-width: 1024px) 590px, 100vw" className={`aspect-[4/3] w-full rounded-3xl rounded-tr-[6rem] ${s.enquadramento ?? 'object-[50%_20%]'}`} />
         </div>
       </section>
 

@@ -7,6 +7,8 @@ export type Servico = {
   /** Nome do arquivo em fotos-originais, sem extensão. */
   foto: string
   fotoAlt: string
+  /** Parte da foto que aparece quando ela é cortada (horizontal_vertical). */
+  enquadramento?: string
   /** Texto curto do card. */
   resumo: string
   /** Título e descrição para o Google. */
@@ -36,8 +38,8 @@ export const servicos: Servico[] = [
   {
     slug: 'banho',
     nome: 'Banho',
-    foto: 'banho',
-    fotoAlt: 'Filhote de pelo molhado apoiado na borda da pia durante o banho',
+    foto: 'pet-dupla-lulus',
+    fotoAlt: 'Dois lulus da Pomerânia limpos e escovados, com laços coloridos no pescoço',
     resumo: 'Pelo limpo e cheiroso para o seu cão voltar para casa mais confortável.',
     tituloSeo: 'Banho para cachorro em Paço do Lumiar',
     descricaoSeo:
@@ -57,8 +59,9 @@ export const servicos: Servico[] = [
   {
     slug: 'tosa',
     nome: 'Tosa',
-    foto: 'pet-dupla-lulus',
-    fotoAlt: 'Dois lulus da Pomerânia escovados, com laços coloridos no pescoço',
+    foto: 'pet-amor-canino-dourado',
+    fotoAlt: 'Cachorro cinza recém-tosado, com laço e gravata de bolinhas, sorrindo',
+    enquadramento: 'object-[50%_52%]',
     resumo: 'Pelo aparado no comprimento combinado com você, do jeito que o seu cão precisa.',
     tituloSeo: 'Tosa de cachorro em Paço do Lumiar',
     descricaoSeo:
@@ -119,8 +122,9 @@ export const servicos: Servico[] = [
   {
     slug: 'acessorios',
     nome: 'Acessórios',
-    foto: 'acessorios',
-    fotoAlt: 'Cachorro branco e caramelo deitado com um brinquedo de corda',
+    foto: 'pet-laco-rosa',
+    fotoAlt: 'Filhote caramelo com laço rosa no pescoço',
+    enquadramento: 'object-[50%_35%]',
     resumo: 'Itens para a rotina do seu pet. Pergunte o que há na loja hoje.',
     tituloSeo: 'Acessórios para pets em Paço do Lumiar',
     descricaoSeo:

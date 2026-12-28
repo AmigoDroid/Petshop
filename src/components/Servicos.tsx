@@ -8,7 +8,7 @@ export function Servicos() {
     <section id="servicos" className="faixa">
       <div className="conteudo">
         <h2 className="max-w-2xl">Tudo para o seu pet ficar limpo, bonito e bem alimentado</h2>
-        <p className="mt-4 max-w-2xl text-lg">Escolha um serviço e peça informações. Valores e disponibilidade são informados pelo WhatsApp. Algumas fotos são ilustrativas.</p>
+        <p className="mt-4 max-w-2xl text-lg">Escolha um serviço e peça informações. Valores e disponibilidade são informados pelo WhatsApp. A foto de rações é ilustrativa.</p>
         <div className="mt-12 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
           {servicos.map((s, i) => (
             <article
@@ -20,7 +20,7 @@ export function Servicos() {
                   nome={s.foto}
                   alt=""
                   sizes={i < 2 ? '(min-width: 1024px) 590px, (min-width: 640px) 50vw, 100vw' : '(min-width: 1024px) 390px, (min-width: 640px) 50vw, 100vw'}
-                  className={`w-full object-[50%_20%] transition-transform duration-500 group-hover:scale-[1.03] ${i < 2 ? 'aspect-[4/3] lg:aspect-[16/10]' : 'aspect-[4/3]'}`}
+                  className={`w-full ${s.enquadramento ?? 'object-[50%_20%]'} transition-transform duration-500 group-hover:scale-[1.03] ${i < 2 ? 'aspect-[4/3] lg:aspect-[16/10]' : 'aspect-[4/3]'}`}
                 />
               </a>
               <h3 className="mt-5">{s.nome}</h3>
