@@ -3,7 +3,6 @@ export const licencaFotos = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const creditos: { foto: string; titulo: string; autor: string; link: string }[] = [
   { foto: 'hero', titulo: 'Wanted: grooming kit for hairy ears', autor: 'Bill Harrison', link: 'https://www.flickr.com/photos/bill_harrison/4507181320' },
-  { foto: 'sobre', titulo: 'Chatuchak Weekend Market, Bangkok, Thailand', autor: 'yeowatzup', link: 'https://www.flickr.com/photos/yeowatzup/4570450571' },
   { foto: 'banho', titulo: "Maltese-Shihtzu puppy's first bath", autor: 'wsilver', link: 'https://www.flickr.com/photos/psycho-pics/3396428914' },
   { foto: 'tosa', titulo: "Polly's new haircut", autor: 'Tanel Peets', link: 'https://www.flickr.com/photos/tanelp/3148406650' },
   { foto: 'hidratacao', titulo: 'Saturday February 23, 54/365', autor: 'Evan Blaser', link: 'https://www.flickr.com/photos/evanblaser/8508665681' },

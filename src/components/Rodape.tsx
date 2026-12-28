@@ -1,20 +1,23 @@
 import { empresa } from '../config/empresa.ts'
 import { servicos } from '../config/servicos.ts'
 import { enderecoCompleto, linkWhatsApp } from '../lib/links.ts'
+import { Instagram } from './Instagram.tsx'
 import { Logo } from './Logo.tsx'
 
 export function Rodape() {
   const link = 'inline-block py-1.5 underline-offset-4 hover:underline'
   return (
-    <footer className="bg-petroleo pb-24 text-areia sm:pb-12">
+    <footer className="bg-marca pb-24 text-creme sm:pb-12">
       <div className="conteudo border-t border-white/20 pt-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <Logo />
+            <Logo className="h-28" />
             <p className="mt-5 max-w-sm">{enderecoCompleto}</p>
             <a href={linkWhatsApp()} target="_blank" rel="noopener" className={link}>
               WhatsApp {empresa.whatsappExibicao}
             </a>
+            <br />
+            <Instagram className="py-1.5 underline-offset-4 hover:underline" />
           </div>
           <nav aria-label="Serviços">
             <h2 className="text-lg text-white">Serviços</h2>

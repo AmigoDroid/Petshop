@@ -29,6 +29,9 @@ export const empresa = {
   /** Como o número aparece escrito no site. */
   whatsappExibicao: '(98) 98564-0606',
 
+  /** Usuário do Instagram, sem @. Deixe vazio para esconder. */
+  instagram: 'pet.amorcanino',
+
   endereco: {
     rua: 'Avenida José Buhatem',
     bairro: 'Vila Nazaré',

@@ -31,7 +31,7 @@ export function Servicos() {
                 </BotaoWhatsApp>
                 <a
                   href={`/servicos/${s.slug}/`}
-                  className="inline-flex min-h-12 items-center gap-1.5 font-semibold text-petroleo underline-offset-4 hover:underline"
+                  className="inline-flex min-h-12 items-center gap-1.5 font-semibold text-marca underline-offset-4 hover:underline"
                 >
                   Saiba mais<span className="sr-only"> sobre {s.nome.toLowerCase()}</span>
                   <ArrowRight aria-hidden className="size-4" />

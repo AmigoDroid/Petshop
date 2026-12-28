@@ -10,9 +10,9 @@ export function IconeWhatsApp({ className = 'size-5' }: { className?: string }) 
 }
 
 const estilos = {
-  principal: 'bg-laranja text-petroleo hover:bg-[#ffa64d]',
-  escuro: 'bg-petroleo text-white hover:bg-petroleo-medio',
-  contorno: 'border border-current hover:bg-petroleo/5',
+  principal: 'bg-amarelo text-tinta hover:bg-[#ffd566]',
+  escuro: 'bg-marca text-white hover:bg-marca-escura',
+  contorno: 'border border-current hover:bg-marca/5',
   contornoClaro: 'border border-white/60 text-white hover:bg-white/10',
 }
 export type EstiloBotao = keyof typeof estilos

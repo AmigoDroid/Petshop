@@ -27,11 +27,11 @@ export function Cabecalho() {
   }, [aberto])
 
   return (
-    <header className="sticky top-0 z-40 bg-petroleo text-white">
-      <a href="#principal" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3 focus:text-petroleo">
+    <header className="sticky top-0 z-40 bg-marca text-white">
+      <a href="#principal" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3 focus:text-marca">
         Ir para o conteúdo
       </a>
-      <div className="conteudo flex h-[4.75rem] items-center justify-between gap-6">
+      <div className="conteudo flex h-[5.25rem] items-center justify-between gap-6">
         <Logo />
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
           {menu.map(([nome, href]) => (
@@ -59,7 +59,7 @@ export function Cabecalho() {
         id="menu-celular"
         aria-label="Menu do celular"
         hidden={!aberto}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-white/15 bg-petroleo pb-6 shadow-xl lg:hidden"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-5.25rem)] overflow-y-auto border-t border-white/15 bg-marca pb-6 shadow-xl lg:hidden"
         onClick={(e) => (e.target as Element).closest('a') && setAberto(false)}
       >
         <div className="conteudo flex flex-col">

@@ -57,6 +57,7 @@ function schemaLoja(dominio: string) {
       addressCountry: 'BR',
     },
     hasMap: empresa.googleMaps,
+    ...(empresa.instagram && { sameAs: [`https://www.instagram.com/${empresa.instagram}/`] }),
     ...(horarios.length && {
       openingHoursSpecification: horarios.map((h) => ({
         '@type': 'OpeningHoursSpecification',

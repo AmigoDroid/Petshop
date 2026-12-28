@@ -12,7 +12,7 @@ export function Localizacao() {
         <div className="flex flex-col justify-center">
           <h2>Venha nos visitar</h2>
           <div className="mt-8 flex gap-4">
-            <MapPin aria-hidden className="mt-1 size-6 shrink-0 text-laranja-escuro" />
+            <MapPin aria-hidden className="mt-1 size-6 shrink-0 text-marca" />
             <address className="text-lg not-italic">
               {e.rua}
               <br />
@@ -22,7 +22,7 @@ export function Localizacao() {
             </address>
           </div>
           <div className="mt-6 flex gap-4">
-            <Clock aria-hidden className="mt-1 size-6 shrink-0 text-laranja-escuro" />
+            <Clock aria-hidden className="mt-1 size-6 shrink-0 text-marca" />
             <Horarios />
           </div>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -41,7 +41,7 @@ export function Localizacao() {
           src={linkMapaIncorporado}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="h-96 w-full rounded-3xl border-0 bg-areia lg:h-[30rem]"
+          className="h-96 w-full rounded-3xl border-0 bg-creme lg:h-[30rem]"
         />
       </div>
     </section>

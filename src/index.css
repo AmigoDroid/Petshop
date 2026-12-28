@@ -2,15 +2,14 @@
 @import '@fontsource-variable/gabarito';
 @import '@fontsource-variable/figtree';
 
-/* CORES E FONTES DO SITE */
+/* CORES E FONTES DO SITE (magenta e amarelo da fachada) */
 @theme {
-  --color-petroleo: #0d3b3e;
-  --color-petroleo-medio: #17595c;
-  --color-areia: #f4ecdf;
-  --color-areia-escura: #e3d6bf;
-  --color-laranja: #f5922f;
-  --color-laranja-escuro: #a84f04;
-  --color-tinta: #1b2f30;
+  --color-marca: #cf1f7c;
+  --color-marca-escura: #a81362;
+  --color-creme: #fff4d6;
+  --color-creme-escuro: #f3dfa6;
+  --color-amarelo: #ffc42e;
+  --color-tinta: #3b0d27;
   --font-titulo: 'Gabarito Variable', system-ui, sans-serif;
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
 }
@@ -18,7 +17,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.75rem;
+    scroll-padding-top: 5.25rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -39,7 +38,7 @@
     @apply text-pretty;
   }
   :focus-visible {
-    @apply outline-3 outline-offset-3 outline-laranja;
+    @apply outline-3 outline-offset-3 outline-tinta;
   }
 }
 
@@ -50,7 +49,7 @@
   @apply py-16 sm:py-20 lg:py-28;
 }
 @utility campo {
-  @apply mt-1.5 block h-12 w-full min-w-0 appearance-none rounded-xl border border-[#8a9a98] bg-white px-4 text-base text-tinta placeholder:text-[#667775] aria-invalid:border-2 aria-invalid:border-[#b3261e];
+  @apply mt-1.5 block h-12 w-full min-w-0 appearance-none rounded-xl border border-[#a58796] bg-white px-4 text-base text-tinta placeholder:text-[#7a5f6e] aria-invalid:border-2 aria-invalid:border-[#b3261e];
 }
 
 /* Entrada suave das seções ao rolar. Sem suporte no navegador, o conteúdo só aparece. */

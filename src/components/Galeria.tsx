@@ -8,7 +8,7 @@ export function Galeria() {
   const [atual, setAtual] = useState(0)
   const foto = galeria[atual]
   const mover = (passo: number) => setAtual((i) => (i + passo + galeria.length) % galeria.length)
-  const botao = 'grid size-12 place-items-center rounded-full bg-petroleo text-white hover:bg-petroleo-medio'
+  const botao = 'grid size-12 place-items-center rounded-full bg-marca text-white hover:bg-marca-escura'
 
   return (
     <section id="galeria" className="faixa">
@@ -40,7 +40,7 @@ export function Galeria() {
         <dialog
           ref={janela}
           aria-label="Foto ampliada"
-          className="m-auto w-[min(56rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-3xl bg-white backdrop:bg-petroleo/90"
+          className="m-auto w-[min(56rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-3xl bg-white backdrop:bg-tinta/85"
           onClick={(e) => e.target === e.currentTarget && janela.current?.close()}
           onKeyDown={(e) => {
             if (e.key === 'ArrowRight') mover(1)

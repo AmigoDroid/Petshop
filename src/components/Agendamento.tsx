@@ -19,7 +19,7 @@ function Campo({ nome, rotulo, erro, ajuda, className = '', children }: {
     <div className={className}>
       <label htmlFor={nome} className="font-semibold">{rotulo}</label>
       {children}
-      {ajuda && !erro && <p id={`${nome}-ajuda`} className="mt-1.5 text-[15px] text-[#50615f]">{ajuda}</p>}
+      {ajuda && !erro && <p id={`${nome}-ajuda`} className="mt-1.5 text-[15px] text-[#6b4c5d]">{ajuda}</p>}
       <MensagemErro nome={nome} erro={erro} />
     </div>
   )
@@ -103,7 +103,7 @@ export function Agendamento({ tituloPrincipal = false }: { tituloPrincipal?: boo
         {opcoes.map((o) => (
           <label
             key={o}
-            className={`flex h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border px-2 text-base has-checked:border-petroleo has-checked:bg-petroleo has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-laranja ${erros[nome] ? 'border-2 border-[#b3261e]' : 'border-[#8a9a98]'}`}
+            className={`flex h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border px-2 text-base has-checked:border-marca has-checked:bg-marca has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-tinta ${erros[nome] ? 'border-2 border-[#b3261e]' : 'border-[#a58796]'}`}
           >
             <input type="radio" name={nome} value={o} checked={dados[nome] === o} onChange={mudar(nome)} className="sr-only" />
             {o}
@@ -114,23 +114,23 @@ export function Agendamento({ tituloPrincipal = false }: { tituloPrincipal?: boo
     </fieldset>
   )
 
-  const grupo = 'font-titulo text-2xl font-semibold text-petroleo'
+  const grupo = 'font-titulo text-2xl font-semibold text-marca'
   const total = Object.keys(erros).length
 
   return (
-    <section id="agendamento" className="faixa bg-petroleo text-white">
+    <section id="agendamento" className="faixa bg-marca text-white">
       <div className="conteudo grid items-start gap-12 lg:grid-cols-[1fr_1.55fr] lg:gap-16">
         <div className="lg:sticky lg:top-28">
           <Titulo className="text-[clamp(2.1rem,4.2vw,3.25rem)] leading-[1.06]">Peça um horário para o seu pet</Titulo>
           <ol className="mt-8 space-y-5">
             {passos.map((p, i) => (
               <li key={p} className="flex items-center gap-4 text-lg">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-laranja font-titulo text-xl font-semibold text-petroleo">{i + 1}</span>
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-amarelo font-titulo text-xl font-semibold text-tinta">{i + 1}</span>
                 {p}
               </li>
             ))}
           </ol>
-          <p className="mt-8 max-w-md border-t border-white/25 pt-6 text-areia">
+          <p className="mt-8 max-w-md border-t border-white/25 pt-6 text-creme">
             Este formulário é uma solicitação. O horário só fica marcado depois que o pet shop confirmar pelo WhatsApp.
           </p>
         </div>
@@ -158,7 +158,7 @@ export function Agendamento({ tituloPrincipal = false }: { tituloPrincipal?: boo
             {escolha('porte', 'Porte', portes)}
           </div>
           {dados.especie === 'Gato' && (
-            <p className="mt-4 rounded-xl bg-areia p-4">Para gatos, confirme pelo WhatsApp se o serviço escolhido está disponível.</p>
+            <p className="mt-4 rounded-xl bg-creme p-4">Para gatos, confirme pelo WhatsApp se o serviço escolhido está disponível.</p>
           )}
 
           <h3 className={`${grupo} mt-10`}>Agendamento</h3>
@@ -193,7 +193,7 @@ export function Agendamento({ tituloPrincipal = false }: { tituloPrincipal?: boo
             <IconeWhatsApp />
             Solicitar agendamento
           </button>
-          <p className="mt-3 text-[15px] text-[#50615f]">
+          <p className="mt-3 text-[15px] text-[#6b4c5d]">
             Seus dados vão só para a conversa no WhatsApp e não ficam guardados no site.{' '}
             <a href="/privacidade/" className="underline underline-offset-4">Saiba mais</a>
           </p>

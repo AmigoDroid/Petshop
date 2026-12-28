@@ -15,11 +15,12 @@ Abra http://localhost:5173. Outros comandos: `npm test` (testes do agendamento),
 
 | O que mudar | Arquivo |
 | --- | --- |
-| WhatsApp, endereço, horários, avaliações, domínio | `src/config/empresa.ts` |
+| WhatsApp, Instagram, endereço, horários, avaliações, domínio | `src/config/empresa.ts` |
 | Serviços (textos, fotos, mensagens) | `src/config/servicos.ts` |
 | Fotos da galeria | `src/config/galeria.ts` |
 | Créditos das fotos | `src/config/creditos.ts` |
 | Cores e fontes | início de `src/index.css` |
+| Logo | `public/logo.svg` e `public/favicon.svg` |
 
 **Número do WhatsApp:** mude `whatsapp` (só números, com 55 e DDD) e `whatsappExibicao` (como aparece escrito).
 

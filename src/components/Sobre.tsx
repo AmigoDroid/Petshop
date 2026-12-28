@@ -10,13 +10,13 @@ const pontos = [
 
 export function Sobre() {
   return (
-    <section id="sobre" className="faixa bg-areia">
+    <section id="sobre" className="faixa bg-creme">
       <div className="conteudo grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Foto
-          nome="sobre"
-          alt="Dois filhotes de pelo claro juntinhos"
+          nome="fachada"
+          alt="Fachada do Pet Shop Amor Canino, com letreiro rosa e a logo em amarelo e branco"
           sizes="(min-width: 1024px) 560px, 100vw"
-          className="surgir aspect-[5/4] w-full rounded-3xl rounded-tr-[7rem] lg:aspect-[4/5] lg:max-h-[38rem]"
+          className="surgir aspect-square w-full object-top rounded-3xl rounded-tr-[7rem] lg:aspect-[4/5] lg:max-h-[42rem]"
         />
         <div>
           <h2>Um lugar para o seu pet se sentir bem</h2>
@@ -27,7 +27,7 @@ export function Sobre() {
           <ul className="mt-9 space-y-7">
             {pontos.map(({ Icone, titulo, texto }) => (
               <li key={titulo} className="flex gap-5">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-petroleo text-laranja">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-marca text-amarelo">
                   <Icone aria-hidden className="size-6" />
                 </span>
                 <div>
