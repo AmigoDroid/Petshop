@@ -22,7 +22,7 @@ export function Privacidade() {
         <p>
           Imagens ilustrativas usadas sob a licença{' '}
           <a href={licencaFotos} target="_blank" rel="noopener license" className={link}>Creative Commons Atribuição 2.0</a>, com
-          recorte e redução de tamanho. Os autores não têm vínculo com o pet shop.
+          recorte, ajuste de cor e redução de tamanho. Os autores não têm vínculo com o pet shop.
         </p>
         <ul className="space-y-2">
           {creditos.map((c) => (

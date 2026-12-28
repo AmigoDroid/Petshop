@@ -37,14 +37,14 @@ export function Hero() {
           </div>
         </div>
         <div className="relative isolate flex items-end justify-center px-5 lg:pt-10">
-          <div aria-hidden="true" className="absolute bottom-0 left-1/2 -z-10 aspect-[1/0.82] w-[min(92%,27rem)] lg:w-[min(92%,40rem)] -translate-x-1/2 rounded-t-full bg-amarelo" />
+          <div aria-hidden="true" className="absolute bottom-0 left-1/2 -z-10 aspect-square w-[min(76%,24rem)] lg:w-[min(80%,34rem)] -translate-x-1/2 rounded-t-full bg-amarelo" />
           <Pegadas className="absolute top-[4%] right-[7%] -z-10 hidden w-28 text-white sm:block" />
           <Foto
-            nome="cachorro-fachada"
-            alt="Lulu da Pomerânia sorridente, o cachorro da fachada do Pet Shop Amor Canino"
-            sizes="(min-width: 1024px) 460px, 320px"
+            nome="cachorro-banner"
+            alt="Lulu da Pomerânia de pelo dourado, deitado e sorrindo"
+            sizes="(min-width: 1024px) 660px, (min-width: 640px) 560px, 100vw"
             prioridade
-            className="aspect-[4/5] h-[24rem] w-auto object-contain object-bottom sm:h-[28rem] lg:h-[min(36rem,calc(100svh-9rem))]"
+            className="mt-6 mb-6 aspect-[878/579] w-full max-w-[35rem] sm:mt-16 lg:mb-14 lg:max-w-[42rem]"
           />
         </div>
       </div>

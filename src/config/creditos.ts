@@ -2,6 +2,7 @@
 export const licencaFotos = 'https://creativecommons.org/licenses/by/2.0/'
 
 export const creditos: { foto: string; titulo: string; autor: string; link: string }[] = [
+  { foto: 'cachorro-banner', titulo: 'Pomeranian', autor: 'Thanate Tan', link: 'https://www.flickr.com/photos/thanate_tan/16153303383' },
   { foto: 'banho', titulo: "Maltese-Shihtzu puppy's first bath", autor: 'wsilver', link: 'https://www.flickr.com/photos/psycho-pics/3396428914' },
   { foto: 'tosa', titulo: "Polly's new haircut", autor: 'Tanel Peets', link: 'https://www.flickr.com/photos/tanelp/3148406650' },
   { foto: 'hidratacao', titulo: 'Saturday February 23, 54/365', autor: 'Evan Blaser', link: 'https://www.flickr.com/photos/evanblaser/8508665681' },
