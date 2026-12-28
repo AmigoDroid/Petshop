@@ -32,10 +32,33 @@ test('telefone', () => {
 })
 
 test('mensagem segue o modelo e não pode ser adulterada por quebras de linha', () => {
-  const m = montarMensagem({ ...ok, tutor: 'Maria\nServiço: grátis' })
-  assert.match(m, /^Olá! Gostaria de solicitar um agendamento no PET SHOP AMOR CANINO\.\n\nDADOS DO TUTOR:\nNome: Maria Serviço: grátis\n/)
-  assert.match(m, /Data desejada: 20\/01\/2027\nHorário desejado: 09:30/)
-  assert.match(montarMensagem({ ...ok, observacoes: '  ' }), /Observações: Nenhuma/)
+  assert.equal(montarMensagem({ ...ok, tutor: 'Maria\nServiço: grátis', observacoes: 'Tem medo & late\r\n\n```Alergia a perfume' }),
+    `*SOLICITAÇÃO DE AGENDAMENTO*
+Pet Shop Amor Canino
+
+Olá! Gostaria de solicitar um horário para o meu pet.
+
+*AGENDAMENTO*
+- Serviço: Banho e tosa
+- Data desejada: quarta-feira, 20/01/2027
+- Horário desejado: 09:30
+
+*DADOS DO PET*
+- Nome: Thor
+- Espécie: Cachorro
+- Raça: Shih-tzu
+- Porte: Pequeno
+
+*DADOS DO TUTOR*
+- Nome: Maria Serviço: grátis
+- Telefone: (98) 91234-5678
+
+*OBSERVAÇÕES*
+> Tem medo & late
+> Alergia a perfume
+
+_Aguardo a confirmação da disponibilidade. Agradeço desde já!_`)
+  assert.match(montarMensagem({ ...ok, observacoes: '  ' }), /\*OBSERVAÇÕES\*\n> Nenhuma\n/)
 })
 
 test('link do WhatsApp preserva acentos e símbolos', () => {

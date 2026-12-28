@@ -1,3 +1,4 @@
+import { empresa } from '../config/empresa.ts'
 import { opcoesAgendamento } from '../config/servicos.ts'
 
 export type DadosAgendamento = {
@@ -23,9 +24,9 @@ export const vazio: DadosAgendamento = {
   servico: '', data: '', horario: '', observacoes: '',
 }
 
-/** Remove caracteres de controle e espaços repetidos, para nada quebrar o formato da mensagem. */
+/** Remove caracteres de controle, crases e espaços repetidos, para nada quebrar o formato da mensagem. */
 const umaLinha = (t: string, max = 80) =>
-  t.replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, max).trim()
+  t.replace(/[`\p{Cc}\p{Cf}\u2028\u2029]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, max).trim()
 
 const numeros = (t: string) => {
   const d = t.replace(/\D/g, '')
@@ -78,27 +79,42 @@ export function validar(d: DadosAgendamento, agora = new Date()): Erros {
   return e
 }
 
+/** 2027-01-20 vira "quarta-feira, 20/01/2027". */
+function dataPorExtenso(t: string) {
+  const [ano, mes, dia] = t.split('-')
+  const semana = new Date(+ano, +mes - 1, +dia).toLocaleDateString('pt-BR', { weekday: 'long' })
+  return `${semana}, ${dia}/${mes}/${ano}`
+}
+
+/**
+ * Usa a formatação do WhatsApp: *negrito*, _itálico_, "- " para lista e "> " para citação.
+ * Sem emojis de propósito: em alguns computadores eles chegam trocados por "�" quando vêm de um link.
+ */
 export function montarMensagem(d: DadosAgendamento) {
   const obs = d.observacoes
-    .replace(/\r\n?/g, '\n').split('\n').map((l) => umaLinha(l, LIMITE_OBSERVACOES)).filter(Boolean).join('\n')
-  return `Olá! Gostaria de solicitar um agendamento no PET SHOP AMOR CANINO.
+    .split(/[\r\n]+/).map((l) => umaLinha(l, LIMITE_OBSERVACOES)).filter(Boolean).map((l) => `> ${l}`).join('\n')
+  return `*SOLICITAÇÃO DE AGENDAMENTO*
+${empresa.nome}
 
-DADOS DO TUTOR:
-Nome: ${umaLinha(d.tutor)}
-Telefone: ${formatarTelefone(d.telefone)}
+Olá! Gostaria de solicitar um horário para o meu pet.
 
-DADOS DO PET:
-Nome: ${umaLinha(d.pet)}
-Espécie: ${d.especie}
-Raça: ${umaLinha(d.raca)}
-Porte: ${d.porte}
+*AGENDAMENTO*
+- Serviço: ${d.servico}
+- Data desejada: ${dataPorExtenso(d.data)}
+- Horário desejado: ${d.horario}
 
-AGENDAMENTO:
-Serviço: ${d.servico}
-Data desejada: ${d.data.split('-').reverse().join('/')}
-Horário desejado: ${d.horario}
+*DADOS DO PET*
+- Nome: ${umaLinha(d.pet)}
+- Espécie: ${d.especie}
+- Raça: ${umaLinha(d.raca)}
+- Porte: ${d.porte}
 
-Observações: ${obs || 'Nenhuma'}
+*DADOS DO TUTOR*
+- Nome: ${umaLinha(d.tutor)}
+- Telefone: ${formatarTelefone(d.telefone)}
 
-Aguardo a confirmação da disponibilidade. Obrigado!`
+*OBSERVAÇÕES*
+${obs || '> Nenhuma'}
+
+_Aguardo a confirmação da disponibilidade. Agradeço desde já!_`
 }
