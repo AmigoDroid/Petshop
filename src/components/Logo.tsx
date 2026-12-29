@@ -1,10 +1,12 @@
 import { empresa } from '../config/empresa.ts'
 
-/** Logo da fachada, redesenhada em vetor (public/logo.svg). */
-export function Logo({ className = 'h-[4.1rem]' }: { className?: string }) {
+/** Logo oficial, em vetor. A versão completa tem fundo amarelo e a frase "Banho · Tosa · Rações · Acessórios". */
+export function Logo({ completa = false, className = 'h-16' }: { completa?: boolean; className?: string }) {
+  const [src, largura, altura] = completa ? ['/logo-completa.svg', 1032, 620] : ['/logo.svg', 856, 463]
+  const frase = completa ? ': banho, tosa, rações e acessórios' : ''
   return (
     <a href="/" className="inline-block shrink-0">
-      <img src="/logo.svg" width="880" height="572" alt={`${empresa.nome}, página inicial`} className={`w-auto ${className}`} />
+      <img src={src} width={largura} height={altura} alt={`${empresa.nome}${frase}, página inicial`} className={`w-auto ${className}`} />
     </a>
   )
 }

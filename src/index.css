@@ -2,13 +2,13 @@
 @import '@fontsource-variable/gabarito';
 @import '@fontsource-variable/figtree';
 
-/* CORES E FONTES DO SITE (magenta e amarelo da fachada) */
+/* CORES E FONTES DO SITE (rosa e amarelo da logo) */
 @theme {
-  --color-marca: #cf1f7c;
-  --color-marca-escura: #a81362;
+  --color-marca: #d6007f;
+  --color-marca-escura: #a80064;
   --color-creme: #fff4d6;
   --color-creme-escuro: #f3dfa6;
-  --color-amarelo: #ffc42e;
+  --color-amarelo: #fff200;
   --color-tinta: #3b0d27;
   --font-titulo: 'Gabarito Variable', system-ui, sans-serif;
   --font-sans: 'Figtree Variable', system-ui, sans-serif;

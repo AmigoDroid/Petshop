@@ -20,7 +20,7 @@ Abra http://localhost:5173. Outros comandos: `npm test` (testes do agendamento),
 | Fotos da galeria | `src/config/galeria.ts` |
 | Créditos das fotos | `src/config/creditos.ts` |
 | Cores e fontes | início de `src/index.css` |
-| Logo | `public/logo.svg` e `public/favicon.svg` |
+| Logo | `public/logo.svg` (topo), `public/logo-completa.svg` (rodapé, com a frase) e `public/favicon.svg` |
 
 **Número do WhatsApp:** mude `whatsapp` (só números, com 55 e DDD) e `whatsappExibicao` (como aparece escrito).
 

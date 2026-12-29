@@ -11,7 +11,7 @@ export function Rodape() {
       <div className="conteudo border-t border-white/20 pt-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <Logo className="h-28" />
+            <Logo completa className="h-44" />
             <p className="mt-5 max-w-sm">{enderecoCompleto}</p>
             <a href={linkWhatsApp()} target="_blank" rel="noopener" className={link}>
               WhatsApp {empresa.whatsappExibicao}
